@@ -96,7 +96,6 @@
   & .ch .chatstate::before{display:none!important}
   & .ch.run .chatstate{color:var(--cl-ok)}
   & .ch.run .chatstate::after{content:"..."}
-  & .ch.wait .chatstate{color:var(--cl-warn);font-weight:bold}
   & .ch.stop .chatstate{color:var(--cl-bad);font-weight:bold}
   & .ch.bgagents .chatstate{color:#006}
   & .ch .syncic{color:#666}
@@ -325,7 +324,6 @@
   & .panebar b:hover{color:#c00}
   & :is(.pane,#col).pflash::after{outline:3px solid #fc0;outline-offset:-3px}
   & #rview{background:#fff}
-  & #rbar{background:#ffffe0;color:#000;border-bottom:1px solid #cc9;font:12px var(--cl-ui);letter-spacing:0}
   & #rmsg{color:#000}
 
   /* the visuals panel + image review */
@@ -425,4 +423,35 @@
   & .capprove button.capprove-btn:hover:not(:disabled){background:#e3e3e3;filter:none}
   & .capprove .capprove-key{border-radius:0;color:#333}
   & .capprove button.capprove-btn:focus-visible{outline:1px dotted #000;outline-offset:1px;box-shadow:none}
+}
+
+/* background tasks above the message box (#tasks), and the "controlling another pc" bar (#rbar) */
+:root[data-skin="craigslist"]{
+  & #tasks{padding:4px 12px 5px;border-top:1px solid #ccc;background:#fff;color:#000;font:11px/1.4 var(--cl-ui)}
+  & #col #tasks button{background:none;border:0;padding:0;color:#00c;font:11px var(--cl-ui)}
+  & #col #tasks button:hover:not(:disabled){background:none;border:0;color:#c00;text-decoration:underline}
+  & #col #tasks .bgt-head{color:#000;text-align:left;justify-content:flex-start}
+  & #tasks .bgt-spin{display:none}
+  & #tasks .bgt-title{color:#000;font-weight:700}
+  & #tasks .bgt-count,& #tasks .bgt-peek{color:#666}
+  & #tasks .bgt-row{border-bottom:1px dotted #ccc}
+  & #tasks .bgt-ic{display:none}
+  & #tasks .bgt-top:hover{background:#eee}
+  & #tasks .bgt-name{color:#00c;text-decoration:underline}
+  & #tasks .bgt-step{color:#666;font-size:10px}
+  & #tasks .bgt-time{color:#000}
+  & #tasks .bgt-row[data-status="failed"] .bgt-time{color:var(--cl-bad)}
+  & #col #tasks .bgt-stop{width:auto;height:auto;padding:1px 7px;background:var(--cl-btn);border:1px solid var(--cl-edge);color:#000}
+  & #col #tasks .bgt-stop::before{content:"stop";width:auto;height:auto;background:none}
+  & #col #tasks .bgt-stop:hover:not(:disabled){background:#e3e3e3;border:1px solid #666;color:#000;text-decoration:none}
+  & #tasks .bgt-nostop{width:40px}
+  & #tasks .bgt-detail{margin-left:4px;color:#444}
+  & #tasks .bgt-detail pre{background:#f4f4f4;border:1px solid #ccc;color:#000;font-family:var(--cl-mono)}
+
+  & #rbar{background:#ffffcc;color:#000;border-bottom:1px solid #cc9;font:12px var(--cl-ui);letter-spacing:0;min-height:32px}
+  & #rbar::before{content:"!";width:auto;height:auto;background:none;box-shadow:none;color:#c00;font:bold 14px var(--cl-ui)}
+  & #rbar .rt b{color:#000;font-weight:700;letter-spacing:0}
+  & #rbar .rt small{color:#555;opacity:1;font-size:11px}
+  & #rview #rbar button{background:var(--cl-btn);color:#000;border:1px solid #666;min-height:26px;padding:2px 12px;font:12px var(--cl-ui)}
+  & #rview #rbar button:hover{background:#e3e3e3}
 }

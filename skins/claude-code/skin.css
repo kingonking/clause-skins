@@ -121,8 +121,6 @@
   & .ch .chatstate::before{display:none!important}
   & .ch.run .chatstate{color:var(--cc-claude)}
   & .ch.run .chatstate::before{content:"\2736";display:inline-block!important;width:auto;height:auto;border:0;margin:0 5px 0 0;background:none;animation:ccspin 1.2s steps(1) infinite!important}
-  & .ch.wait .chatstate{color:var(--cc-warn)}
-  & .ch.wait .chatstate::before{content:"\25CF";display:inline!important;border:0;width:auto;height:auto;margin:0 5px 0 0;background:none}
   & .ch.stop .chatstate{color:var(--cc-err)}
   & .ch.stop .chatstate::before{content:"\2718";display:inline!important;border:0;width:auto;height:auto;margin:0 5px 0 0;background:none}
   & .ch.bgagents .chatstate{color:var(--cc-sugg)}
@@ -407,7 +405,6 @@
   & .panebar b:hover{color:var(--cc-hi)}
   & :is(.pane,#col).pflash::after{outline:2px solid var(--cc-claude);outline-offset:-2px}
   & #rview{background:var(--cc-bg)}
-  & #rbar{background:var(--cc-bg);color:var(--cc-fg);border-bottom:1px solid var(--cc-line);font:13px var(--cc-mono);letter-spacing:0}
   & #rmsg{color:var(--cc-fg)}
 
   /* the visuals panel + image review */
@@ -592,3 +589,50 @@
   & .capprove button.capprove-btn:is(:hover,:focus-visible):not(:disabled){color:#b1b9f9;filter:none;box-shadow:none;outline:0}
   & .capprove button.capprove-btn:is(:hover,:focus-visible):not(:disabled) .capprove-label::after{content:" \276E"}
 }
+
+/* background tasks above the message box (#tasks), and the "controlling another pc" bar (#rbar) */
+:root[data-skin="claude-code"]{
+  & #tasks{padding:6px 22px 4px;border-top:1px solid var(--cc-line);background:var(--cc-bg);color:var(--cc-fg);font:13px/1.5 var(--cc-mono)}
+  & body.pane #tasks{padding:4px 10px}
+  & #col #tasks button{background:none;border:0;border-radius:0;padding:0;min-height:0;color:var(--cc-dim);font:inherit}
+  & #col #tasks button:hover:not(:disabled){background:none;border:0;color:var(--cc-hi)}
+  & #col #tasks .bgt-head{text-align:left;justify-content:flex-start}
+  & #tasks .bgt-spin{width:1ch;height:auto;border:0;border-radius:0;color:var(--cc-claude);animation:none!important}
+  & #tasks .bgt-spin::before{content:"\2736";animation:ccspin 1.2s steps(1) infinite!important}
+  & #tasks .bgt-title{color:var(--cc-hi);font-weight:700}
+  & #tasks .bgt-count,& #tasks .bgt-peek{color:var(--cc-dim)}
+  & #tasks .bgt-ic{width:1ch;height:auto;align-self:flex-start;color:var(--cc-claude)}
+  & #tasks .bgt-ic svg{display:none}
+  & #tasks .bgt-ic::before{content:"\25CF"}
+  & #tasks .bgt-row[data-status="completed"] .bgt-ic{color:var(--cc-ok)}
+  & #tasks :is(.bgt-row[data-status="failed"],.bgt-row[data-status="stopped"]) .bgt-ic{color:var(--cc-err)}
+  & #tasks .bgt-top{border-radius:0;padding:2px 0}
+  & #tasks .bgt-top:hover{background:var(--cc-raise)}
+  & #tasks .bgt-name{color:var(--cc-hi)}
+  & #tasks .bgt-step{font-size:13px;color:var(--cc-dim)}
+  & #tasks .bgt-step::before{content:"\23BF  ";white-space:pre;color:var(--cc-faint)}
+  & #tasks .bgt-time{color:var(--cc-dim)}
+  & #tasks .bgt-row[data-status="failed"] .bgt-time{color:var(--cc-err)}
+  & #col #tasks .bgt-stop{width:auto;height:auto;padding:0 2px}
+  & #col #tasks .bgt-stop::before{content:"[stop]";width:auto;height:auto;background:none}
+  & #col #tasks .bgt-stop:hover:not(:disabled){color:var(--cc-err)}
+  & #tasks .bgt-nostop{width:6ch}
+  & #tasks .bgt-detail{margin-left:3ch;color:var(--cc-dim);font-size:12px}
+  & #tasks .bgt-detail pre{background:var(--cc-raise);color:var(--cc-fg);border-radius:0;font-family:var(--cc-mono)}
+
+  --cc-acc2:var(--cc-claude);
+  & #rbar{background:var(--cc-bg);color:var(--cc-fg);border-bottom:1px solid var(--cc-acc2);font:13px var(--cc-mono);letter-spacing:0;min-height:36px}
+  & #rbar::before{content:"\25CF";width:auto;height:auto;background:none;border-radius:0;color:var(--cc-acc2)}
+  & #rbar .rt b{color:var(--cc-acc2);font-weight:700;letter-spacing:0}
+  & #rbar .rt small{color:var(--cc-dim);opacity:1;font-size:12px}
+  & #rview #rbar button{background:var(--cc-bg);color:var(--cc-acc2);border:1px solid var(--cc-acc2);border-radius:6px;min-height:28px;padding:2px 12px;font:13px var(--cc-mono)}
+  & #rview #rbar button:hover{background:var(--cc-raise);color:var(--cc-hi)}
+}
+/* the bar's accent follows clause's colour-scheme swatches (same hues as the claude app skin's dark accents) */
+:root[data-skin="claude-code"][data-hue]{--cc-acc2:oklch(.72 .13 calc((var(--clause-hue) + 30) * 1deg))}
+:root[data-skin="claude-code"][data-hue="190"]{--cc-acc2:#5cbf7f}
+:root[data-skin="claude-code"][data-hue="220"]{--cc-acc2:#5b9df5}
+:root[data-skin="claude-code"][data-hue="270"]{--cc-acc2:#a88cf2}
+:root[data-skin="claude-code"][data-hue="320"]{--cc-acc2:#ea7cad}
+:root[data-skin="claude-code"][data-hue="355"]{--cc-acc2:#f06a6a}
+:root[data-skin="claude-code"][data-hue="40"]{--cc-acc2:#e6b13c}

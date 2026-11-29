@@ -137,23 +137,21 @@
   & .ch.on{background:var(--ca-bg3);border:0;color:var(--ca-t1)}
   & .ch.run .t{font-weight:normal}
   & .ch.arch .t{opacity:1;color:var(--ca-t4)}
-  /* the status mark in front of each row: hollow ring idle, clay spinner working, blue dot waiting on you, red dot stopped */
+  /* the status mark in front of each row: hollow ring idle, clay spinner working, red dot stopped */
   & .ch:not(.hit)::before{content:"";flex:none;box-sizing:border-box;width:7px;height:7px;margin:6.5px 4px 0 3px;border-radius:50%;border:1px solid var(--ca-t4);opacity:.7}
   & .ch.run::before{content:"\273B";width:14px;height:20px;margin:0;border:0;opacity:1;color:var(--ca-clay);font:13px/20px var(--ca-sans);text-align:center;animation:caspin 1.6s linear infinite!important}
-  & .ch.wait::before{width:7px;height:7px;border:0;opacity:1;background:var(--ca-acc)}
   & .ch.stop::before{width:7px;height:7px;border:0;opacity:1;background:var(--ca-err)}
-  & .ch.bgagents:not(.run,.wait,.stop)::before{border-color:var(--ca-link);border-right-color:transparent;opacity:1;width:9px;height:9px;margin:6px 3px 0 2px;animation:caspin 1s linear infinite!important}
-  /* one line per chat, like the app: the meta line only shows when it says something (working, waiting, stopped, tasks, synced, workspace) */
+  & .ch.bgagents:not(.run,.stop)::before{border-color:var(--ca-link);border-right-color:transparent;opacity:1;width:9px;height:9px;margin:6px 3px 0 2px;animation:caspin 1s linear infinite!important}
+  /* one line per chat, like the app: the meta line only shows when it says something (working, stopped, tasks, synced, workspace) */
   & .ch .chatcopy{display:flex;align-items:baseline;gap:8px;min-width:0}
   & .ch .chatcopy .t{flex:0 1 auto;min-width:0}
   & .ch.hit .chatcopy{display:block}
   & .chatmeta{font:12px/20px var(--ca-sans);color:var(--ca-t4);padding-top:0;gap:0 6px;flex:none;flex-wrap:nowrap;margin-left:auto}
   & .chatmeta time{display:none}
-  & .ch:not(.run,.stop,.wait,.bgagents) .chatstate{display:none}
-  & .ch:not(.run,.stop,.wait,.bgagents):not(:has(.wstag,.syncic)) .chatmeta{display:none}
+  & .ch:not(.run,.stop,.bgagents) .chatstate{display:none}
+  & .ch:not(.run,.stop,.bgagents):not(:has(.wstag,.syncic)) .chatmeta{display:none}
   & .ch .chatstate::before{display:none!important}
   & .ch.run .chatstate{color:var(--ca-clay)}
-  & .ch.wait .chatstate{color:var(--ca-link)}
   & .ch.stop .chatstate{color:var(--ca-err)}
   & .ch.bgagents .chatstate{color:var(--ca-link)}
   & .ch .syncic{color:var(--ca-t4)}
@@ -427,7 +425,6 @@
   & .panebar b:hover{color:var(--ca-t1)}
   & :is(.pane,#col).pflash::after{outline:2px solid var(--ca-clay);outline-offset:-2px}
   & #rview{background:var(--ca-bg1)}
-  & #rbar{background:var(--ca-bg2);color:var(--ca-t2);border-bottom:1px solid var(--ca-line);font:13px var(--ca-sans);letter-spacing:0}
   & #rmsg{color:var(--ca-t1)}
 
   /* the visuals panel + image review */
@@ -601,7 +598,6 @@
   & .ch :is(.chatstate,.chatmeta){color:var(--ca-t4)!important;font:400 12px/20px var(--ca-sans)!important}
   & .ch .chatstate::before{content:""!important;display:inline-block!important;width:6px;height:6px;border-radius:50%;margin:0 6px 1px 0!important;vertical-align:middle;background:var(--ca-t4);border:0!important;animation:none!important}
   & .ch.run .chatstate::before{background:var(--ca-clay)}
-  & .ch.wait .chatstate::before{background:var(--ca-acc)}
   & .ch.stop .chatstate::before{background:var(--ca-err)}
   & .ch.bgagents .chatstate::before{background:var(--ca-link)}
   & .ch .ops b{color:var(--ca-icon)}
@@ -736,7 +732,6 @@
   & #col footer:has(#box:not(:placeholder-shown)) #go{color:var(--ca-sendfg)!important}
   & #asd #asdgo,& #asd #asdgo:hover:not(:disabled){color:var(--ca-sendfg)}
   & #menuav{color:var(--ca-avfg)!important}
-  & .ch.wait .chatstate::before{background:var(--ca-wait)}
   /* the colour-scheme swatches show this skin's accents, not clause's neon hues */
   & #mod .themerow .sw[title=default]{background:#d97757!important}
   & #mod .themerow .sw[title=ice]{background:#2f8a55!important}
@@ -808,4 +803,37 @@
     & .capprove button.capprove-btn:hover:not(:disabled){background:rgba(255,255,255,.22)}
     & .capprove button.capprove-btn.primary:hover:not(:disabled){background:#d7d7d7}
   }
+}
+
+/* background tasks above the message box (#tasks), and the "controlling another pc" bar (#rbar) */
+:root[data-skin="claude-app"]{
+  & #tasks{width:min(var(--ca-col),calc(100% - 48px));box-sizing:border-box;margin:0 auto 8px;padding:9px 10px 8px 12px;border:1px solid var(--ca-line);border-radius:var(--ca-rc);background:var(--ca-bg0);font:13px/1.45 var(--ca-sans);color:var(--ca-t2);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  & body.pane #tasks{width:calc(100% - 20px)}
+  & #col #tasks button{background:none;border:0;padding:0;min-height:0;color:var(--ca-t4);font:inherit;box-shadow:none}
+  & #col #tasks button:hover:not(:disabled){background:none;color:var(--ca-t1)}
+  & #col #tasks .bgt-head{justify-content:flex-start;text-align:left}
+  & #tasks .bgt-title{color:var(--ca-t1);font-weight:500}
+  & #tasks .bgt-head .bgt-caret{font-size:10px}
+  & #tasks .bgt-spin{width:9px;height:9px;border:1.5px solid var(--ca-clay);border-right-color:transparent;border-radius:50%;animation:caspin 1s linear infinite!important}
+  & #tasks .bgt-top{min-height:36px;padding:2px 4px;border-radius:6px}
+  & #tasks .bgt-top:hover{background:var(--ca-hover)}
+  & #tasks .bgt-ic{color:var(--ca-t4)}
+  & #tasks .bgt-name{color:var(--ca-t1);font-weight:400}
+  & #tasks .bgt-row[data-status="running"] .bgt-name{font-weight:500}
+  & #tasks .bgt-step{font-size:12px;color:var(--ca-t4)}
+  & #tasks .bgt-time{font-size:13px;color:var(--ca-t4)}
+  & #tasks .bgt-row[data-status="failed"] .bgt-time{color:var(--ca-err)}
+  & #col #tasks .bgt-stop{width:24px;height:24px;border:1px solid var(--ca-line);border-radius:6px;background:var(--ca-bg0)}
+  & #col #tasks .bgt-stop:hover:not(:disabled){background:var(--ca-hover);color:var(--ca-err)}
+  & #tasks .bgt-detail{color:var(--ca-t4);font-size:12px}
+  & #tasks .bgt-detail pre{background:var(--ca-code);color:var(--ca-t2);font-family:var(--ca-mono);border-radius:8px}
+  & #tasks .bgt-detail .bgt-err{color:var(--ca-err)}
+  & #col #tasks :is(.bgt-fin,.bgt-clear){font-size:12px}
+
+  & #rbar{background:color-mix(in srgb,var(--ca-clay) 9%,var(--ca-bg1));color:var(--ca-t2);border-bottom:1px solid color-mix(in srgb,var(--ca-clay) 45%,transparent);font:13px var(--ca-sans);letter-spacing:0;min-height:38px}
+  & #rbar::before{background:var(--ca-clay);box-shadow:none}
+  & #rbar .rt b{color:var(--ca-t1);font-weight:600;letter-spacing:0}
+  & #rbar .rt small{color:var(--ca-t4);opacity:1;font-size:12px}
+  & #rview #rbar button{background:var(--ca-bg0);color:var(--ca-t1);border:1px solid color-mix(in srgb,var(--ca-clay) 60%,transparent);border-radius:8px;min-height:28px;padding:3px 12px;font:500 13px var(--ca-sans)}
+  & #rview #rbar button:hover{background:color-mix(in srgb,var(--ca-clay) 14%,var(--ca-bg0))}
 }
