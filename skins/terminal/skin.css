@@ -476,3 +476,15 @@
   & .toolgrp-body{gap:2px;padding-left:2ch}
   & #col #tobottom.new::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:0;background:var(--t-acc);box-shadow:none}
 }
+
+/* the permission card (another pc asking to start a chat here): .capprove* */
+:root[data-skin="terminal"]{
+  --cap-card:var(--t-panel);--cap-text:var(--t-hi);--cap-sec:var(--t-dim);--cap-border:var(--t-line2);--cap-box:var(--t-bg);--cap-prim:var(--t-fg);--cap-prim-t:#021004;--cap-sec-bg:transparent;--cap-key:var(--t-line2);
+  & #revask.capprove{font:13px/1.5 var(--t-mono);border:1px solid var(--t-line2);border-radius:0;box-shadow:none}
+  & .capprove .capprove-script{font:12px/1.5 var(--t-mono);color:var(--t-fg);border:1px solid var(--t-line);border-radius:0}
+  & .capprove button.capprove-btn{font:13px var(--t-mono);border:1px solid var(--t-line2);border-radius:0;text-shadow:none}
+  & .capprove button.capprove-btn.primary{background:var(--t-fg);color:#021004;border-color:var(--t-fg)}
+  & .capprove .capprove-key{border-radius:0;color:inherit}
+  & .capprove button.capprove-btn:hover:not(:disabled){background:var(--t-acc);color:#021004;filter:none}
+  & .capprove button.capprove-btn:focus-visible{outline:1px dashed var(--t-acc);outline-offset:2px;box-shadow:none}
+}

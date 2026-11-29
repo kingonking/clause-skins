@@ -413,3 +413,16 @@
   & .toolgrp-body{gap:2px;padding-left:16px}
   & #col #tobottom.new::after{background:#c00;box-shadow:none;width:8px;height:8px;top:-3px;right:-3px}
 }
+
+/* the permission card (another pc asking to start a chat here): .capprove* */
+:root[data-skin="craigslist"]{
+  --cap-card:#fff;--cap-text:#000;--cap-sec:#555;--cap-border:#999;--cap-box:#f4f4f4;--cap-prim:#d6d6d6;--cap-prim-t:#000;--cap-sec-bg:#efefef;--cap-key:#999;
+  & #revask.capprove{font:13px/1.4 var(--cl-ui);border:1px solid #999;border-radius:0;box-shadow:2px 2px 0 rgba(0,0,0,.2);background:#fff}
+  & .capprove .capprove-title{font:bold 15px var(--cl-serif)}
+  & .capprove .capprove-script{font:12px/1.4 var(--cl-mono);color:#000;border:1px solid #ccc;border-radius:0}
+  & .capprove button.capprove-btn{font:13px var(--cl-ui);border:1px solid #999;border-radius:3px;height:24px;background:#efefef;color:#000}
+  & .capprove button.capprove-btn.primary{background:#d6d6d6;border-color:#555;font-weight:bold}
+  & .capprove button.capprove-btn:hover:not(:disabled){background:#e3e3e3;filter:none}
+  & .capprove .capprove-key{border-radius:0;color:#333}
+  & .capprove button.capprove-btn:focus-visible{outline:1px dotted #000;outline-offset:1px;box-shadow:none}
+}

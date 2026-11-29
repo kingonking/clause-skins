@@ -576,3 +576,19 @@
   & #col #tobottom.new::after{background:var(--cc-claude);box-shadow:none;border-radius:50%;width:8px;height:8px;top:-3px;right:-3px}
   & main>.toolgrp+.msg.tool.subtool{margin-top:0}
 }
+
+/* the permission card (another pc asking to start a chat here): .capprove* */
+:root[data-skin="claude-code"]{
+  --cap-card:#0c0c0c;--cap-text:#cccccc;--cap-sec:#999999;--cap-border:#b1b9f9;--cap-box:transparent;--cap-prim:transparent;--cap-prim-t:#cccccc;--cap-sec-bg:transparent;--cap-key:transparent;
+  & #revask.capprove{font:13px/19px var(--cc-mono);border:1px solid #b1b9f9;border-radius:6px;box-shadow:none;width:min(720px,94vw)}
+  & .capprove .capprove-title{font-weight:bold;color:#b1b9f9}
+  & .capprove :is(.capprove-note,.capprove-line,.capprove-more){font-size:13px}
+  & .capprove .capprove-script{font:13px/19px var(--cc-mono);color:#cccccc;border:0;border-top:1px dashed #505050;border-bottom:1px dashed #505050;border-radius:0;padding:8px 0}
+  & .capprove .capprove-footer{flex-direction:column;align-items:flex-start;gap:0}
+  & .capprove button.capprove-btn{font:13px/19px var(--cc-mono);height:auto;padding:0 4px;border:0;border-radius:0;background:none;color:#cccccc;gap:0}
+  & .capprove .capprove-key{border:0;padding:0;height:auto;min-width:0;font:inherit;color:inherit;margin-right:1ch}
+  & .capprove .capprove-key::after{content:"."}
+  & .capprove button[data-choice="always"]{padding-left:calc(4px + 3ch)}
+  & .capprove button.capprove-btn:is(:hover,:focus-visible):not(:disabled){color:#b1b9f9;filter:none;box-shadow:none;outline:0}
+  & .capprove button.capprove-btn:is(:hover,:focus-visible):not(:disabled) .capprove-label::after{content:" \276E"}
+}
