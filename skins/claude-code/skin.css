@@ -636,3 +636,17 @@
 :root[data-skin="claude-code"][data-hue="320"]{--cc-acc2:#ea7cad}
 :root[data-skin="claude-code"][data-hue="355"]{--cc-acc2:#f06a6a}
 :root[data-skin="claude-code"][data-hue="40"]{--cc-acc2:#e6b13c}
+
+/* interactive step card: squared off like the tui, the current step inverted */
+:root[data-skin="claude-code"] #main .steps-card{background:none;border:1px solid var(--cc-line2);border-radius:6px;padding:14px 16px 12px}
+:root[data-skin="claude-code"] #main .steps-card .st-dot{background:none;border:1px solid var(--cc-line2);border-radius:3px;color:var(--cc-dim);width:24px;height:24px;padding:0;font:600 12px var(--cc-mono)}
+:root[data-skin="claude-code"] #main .steps-card .st-dot:hover{color:var(--cc-hi);border-color:var(--cc-rule);background:none}
+:root[data-skin="claude-code"] #main .steps-card .st-dot.seen{color:var(--cc-fg)}
+:root[data-skin="claude-code"] #main .steps-card .st-dot.on{background:var(--cc-fg);border-color:var(--cc-fg);color:var(--cc-bg)}
+:root[data-skin="claude-code"] #main .steps-card .st-title{font:600 17px/1.35 var(--cc-mono);color:var(--cc-fg)}
+:root[data-skin="claude-code"] #main .steps-card .st-body{font:14px/1.55 var(--cc-mono);color:var(--cc-dim)}
+:root[data-skin="claude-code"] #main .steps-card .st-all{background:none;border:0;color:var(--cc-dim);font:13px var(--cc-mono)}
+:root[data-skin="claude-code"] #main .steps-card .st-all:hover{color:var(--cc-hi);background:none}
+:root[data-skin="claude-code"] #main .steps-card .st-next{background:none;border:1px solid var(--cc-line2);border-radius:3px;color:var(--cc-fg);font:13px var(--cc-mono);padding:2px 10px}
+:root[data-skin="claude-code"] #main .steps-card .st-next:hover:not(:disabled){border-color:var(--cc-fg);background:none}
+:root[data-skin="claude-code"] #main .steps-card .st-list li:hover{background:var(--cc-raise)}

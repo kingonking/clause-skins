@@ -519,3 +519,11 @@
 }
 /* the scanlines are this pc's look: keep them off the other pc's window */
 :root[data-skin="terminal"]:has(#rview.on)::after{display:none}
+
+/* interactive step card: the current step in inverse video */
+:root[data-skin="terminal"] #main .steps-card{border-radius:0;background:var(--t-panel);padding:12px 14px 10px}
+:root[data-skin="terminal"] #main .steps-card .st-dot.seen{color:var(--t-fg)}
+:root[data-skin="terminal"] #main .steps-card .st-dot.on{background:var(--t-fg);color:var(--t-bg);text-shadow:none}
+:root[data-skin="terminal"] #main .steps-card .st-title{color:var(--t-hi)}
+:root[data-skin="terminal"] #main .steps-card .st-body{color:var(--t-dim)}
+:root[data-skin="terminal"] #main .steps-card .st-next:disabled{color:var(--t-faint)}
