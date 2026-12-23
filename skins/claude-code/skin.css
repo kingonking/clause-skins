@@ -650,3 +650,18 @@
 :root[data-skin="claude-code"] #main .steps-card .st-next{background:none;border:1px solid var(--cc-line2);border-radius:3px;color:var(--cc-fg);font:13px var(--cc-mono);padding:2px 10px}
 :root[data-skin="claude-code"] #main .steps-card .st-next:hover:not(:disabled){border-color:var(--cc-fg);background:none}
 :root[data-skin="claude-code"] #main .steps-card .st-list li:hover{background:var(--cc-raise)}
+
+/* chat-to-chat messages: a left-aligned user bubble in the selected accent (claude orange by default), dark text for
+   contrast on the light accent tones in the dark terminal */
+:root[data-skin="claude-code"]{--cc-msgfg:#141413}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg{align-self:flex-start;max-width:min(100%,680px);box-sizing:border-box;background:var(--cc-acc2);background-image:none;color:var(--cc-msgfg);border:0;border-radius:4px;padding:5px 12px 5px 26px;margin:0 8% 2px 0}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg::before{color:var(--cc-msgfg);opacity:.72}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom{align-self:flex-start;display:inline-block;max-width:100%;margin:0 0 2px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:inherit;opacity:.78;font:600 13px/19px var(--cc-mono);letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom:hover:not(:disabled),:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom:focus-visible{background:none;color:inherit;opacity:1;text-decoration:underline;text-underline-offset:2px}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom:focus-visible{outline:1px solid var(--cc-msgfg);outline-offset:1px}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody{color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody a{color:inherit;text-decoration:underline}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody code{background:rgba(12,12,12,.14);color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody pre{background:rgba(12,12,12,.14);color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .acts{justify-content:flex-start}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .acts button{color:var(--cc-msgfg)!important;opacity:.78}

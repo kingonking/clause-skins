@@ -463,3 +463,9 @@
 :root[data-skin="craigslist"] #main .steps-card .st-title{font:700 18px var(--cl-serif);color:#000}
 :root[data-skin="craigslist"] #main .steps-card .st-body{color:#000}
 :root[data-skin="craigslist"] #main .steps-card .st-list li:hover{background:#eee}
+
+/* chat-to-chat messages: the same bordered post as your own message, on the left, with a small clickable sender label */
+:root[data-skin="craigslist"] #col .msg.user.chatmsg{align-self:flex-start}
+:root[data-skin="craigslist"] #col .msg.user.chatmsg .msgfrom{align-self:flex-start;display:inline-block;max-width:100%;margin:0 0 3px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:#00c;opacity:1;font:11px var(--cl-ui);letter-spacing:0;text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+:root[data-skin="craigslist"] #col .msg.user.chatmsg .msgfrom:hover:not(:disabled),:root[data-skin="craigslist"] #col .msg.user.chatmsg .msgfrom:focus-visible{color:#c00;background:none}
+:root[data-skin="craigslist"] #col .msg.user.chatmsg .acts{justify-content:flex-start}

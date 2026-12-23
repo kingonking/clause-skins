@@ -854,3 +854,26 @@
 :root[data-skin="claude-app"] #main .steps-card .st-list li:hover{background:var(--ca-hover)}
 :root[data-skin="claude-app"] #main .steps-card .st-lt{font:600 13.5px var(--ca-sans);color:var(--ca-t1)}
 :root[data-skin="claude-app"] #main .steps-card .st-lb{font:13px var(--ca-sans);color:var(--ca-t2)}
+
+/* chat-to-chat messages: a left-aligned user bubble in the selected accent (clay orange by default), never the plain
+   user-bubble colour. text picks white or near-black per accent so it stays readable in light and dark */
+:root[data-skin="claude-app"]{--ca-msgfg:#141413}
+:root[data-skin="claude-app"][data-hue="190"]{--ca-msgfg:#ffffff}
+:root[data-skin="claude-app"][data-hue="220"]{--ca-msgfg:#ffffff}
+:root[data-skin="claude-app"][data-hue="270"]{--ca-msgfg:#ffffff}
+:root[data-skin="claude-app"][data-hue="320"]{--ca-msgfg:#141413}
+:root[data-skin="claude-app"][data-hue="355"]{--ca-msgfg:#ffffff}
+:root[data-skin="claude-app"][data-hue="40"]{--ca-msgfg:#141413}
+@media (prefers-color-scheme:dark){
+  :root[data-skin="claude-app"][data-hue]{--ca-msgfg:#141413}
+}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg{align-self:flex-start;max-width:78%;background:var(--ca-clay);background-image:none;color:var(--ca-msgfg);border:0;border-radius:12px;padding:10px 14px;margin:6px 0 4px;box-shadow:none;font:400 14.5px/1.5 var(--ca-sans)}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgfrom{align-self:flex-start;display:inline-block;max-width:100%;margin:0 0 4px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:inherit;opacity:.78;font:600 11px/1.35 var(--ca-sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgfrom:hover:not(:disabled),:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgfrom:focus-visible{background:none;color:inherit;opacity:.96;text-decoration:underline;text-underline-offset:2px}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgfrom:focus-visible{outline:1px solid var(--ca-msgfg);outline-offset:2px}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgbody{color:inherit}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgbody a{color:inherit;text-decoration:underline}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgbody code{background:rgba(20,20,19,.14);color:inherit}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .msgbody pre{background:rgba(20,20,19,.12);color:inherit}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .acts{justify-content:flex-start}
+:root[data-skin="claude-app"] #col .msg.user.chatmsg .acts button{color:var(--ca-msgfg)!important;opacity:.78}

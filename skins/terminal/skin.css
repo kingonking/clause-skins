@@ -527,3 +527,11 @@
 :root[data-skin="terminal"] #main .steps-card .st-title{color:var(--t-hi)}
 :root[data-skin="terminal"] #main .steps-card .st-body{color:var(--t-dim)}
 :root[data-skin="terminal"] #main .steps-card .st-next:disabled{color:var(--t-faint)}
+
+/* chat-to-chat messages: the same green terminal prompt on the left, with a small clickable sender label line above */
+:root[data-skin="terminal"] #col .msg.user.chatmsg{align-self:flex-start;max-width:100%}
+:root[data-skin="terminal"] #col .msg.user.chatmsg .msgfrom{align-self:flex-start;display:inline-block;max-width:100%;margin:0 0 2px;padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;transform:none;color:var(--t-acc);opacity:1;font:12px/1.4 var(--t-mono);letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+:root[data-skin="terminal"] #col .msg.user.chatmsg .msgfrom::before,:root[data-skin="terminal"] #col .msg.user.chatmsg .msgfrom::after{content:none!important}
+:root[data-skin="terminal"] #col .msg.user.chatmsg .msgfrom:hover:not(:disabled){background:none!important;color:var(--t-hi);text-decoration:underline;text-underline-offset:2px;text-shadow:none}
+:root[data-skin="terminal"] #col .msg.user.chatmsg .msgfrom:focus-visible{outline:1px dashed var(--t-acc);outline-offset:1px}
+:root[data-skin="terminal"] #col .msg.user.chatmsg .acts{justify-content:flex-start}
