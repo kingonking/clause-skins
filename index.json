@@ -3,7 +3,7 @@
     {
       "id": "claude-app",
       "name": "claude app",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "description": "looks like the claude desktop app's code view: one-line recents, plain tool lines, a slim composer with its tools underneath, message buttons that only show on hover. follows your pc's light/dark mode; the colour scheme swatches pick the accent (clay, green, blue, purple, pink, red, amber). effects off",
       "author": "kingonking",
       "effects": false
@@ -11,7 +11,7 @@
     {
       "id": "claude-code",
       "name": "claude terminal",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "description": "looks like the claude code terminal: monospace, dark, orange accents, ❯ prompts and ● tool rows. effects off",
       "author": "kingonking",
       "effects": false

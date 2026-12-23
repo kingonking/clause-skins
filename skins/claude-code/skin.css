@@ -656,7 +656,7 @@
 :root[data-skin="claude-code"]{--cc-msgfg:#141413}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg{align-self:flex-start;max-width:min(100%,680px);box-sizing:border-box;background:var(--cc-acc2);background-image:none;color:var(--cc-msgfg);border:0;border-radius:4px;padding:5px 12px 5px 26px;margin:0 8% 2px 0}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg::before{color:var(--cc-msgfg);opacity:.72}
-:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom{align-self:flex-start;display:inline-block;max-width:100%;margin:0 0 2px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:inherit;opacity:.78;font:600 13px/19px var(--cc-mono);letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom{align-self:flex-start;display:inline-block;max-width:100%;margin:0 0 2px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:inherit;opacity:1;font:600 13px/19px var(--cc-mono);letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom:hover:not(:disabled),:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom:focus-visible{background:none;color:inherit;opacity:1;text-decoration:underline;text-underline-offset:2px}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg .msgfrom:focus-visible{outline:1px solid var(--cc-msgfg);outline-offset:1px}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody{color:inherit}
@@ -664,4 +664,10 @@
 :root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody code{background:rgba(12,12,12,.14);color:inherit}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody pre{background:rgba(12,12,12,.14);color:inherit}
 :root[data-skin="claude-code"] #col .msg.user.chatmsg .acts{justify-content:flex-start}
-:root[data-skin="claude-code"] #col .msg.user.chatmsg .acts button{color:var(--cc-msgfg)!important;opacity:.78}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody :is(strong,b,em,h1,h2,h3,h4,h5,h6,th,blockquote,blockquote p){color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody blockquote::before{color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody ul>li::before{color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody ol>li::marker{color:inherit}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody :is(th,td){border-color:rgba(12,12,12,.25)}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody th{background:transparent}
+:root[data-skin="claude-code"] #col .msg.user.chatmsg .msgbody a:hover{color:inherit}
